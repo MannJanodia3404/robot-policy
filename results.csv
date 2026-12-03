@@ -1,0 +1,5 @@
+method,success_rate_pct,mean_final_distance_cm
+random,0,16.40
+random,0,16.40
+sac,86,1.19
+ppo,6,7.39
