@@ -1,4 +1,3 @@
-"""Evaluate a trained policy (or a random baseline) on new Reacher targets."""
 import argparse
 import csv
 from pathlib import Path
@@ -10,7 +9,7 @@ from stable_baselines3 import PPO, SAC
 
 ENV_ID = "Reacher-v5"
 SUCCESS_RADIUS_M = 0.02   # 2 cm
-EVAL_SEED = 1000          # training used seed 0, so these targets are new
+EVAL_SEED = 1000          # training used seed 0
 
 def load_policy(algo, env):
     if algo == "random":
@@ -25,7 +24,7 @@ def run_episodes(algo, episodes):
     policy = load_policy(algo, env)
     final_dists = []
     for ep in range(episodes):
-        obs, _ = env.reset(seed=EVAL_SEED + ep)   # a new target each episode
+        obs, _ = env.reset(seed=EVAL_SEED + ep)   
         done = False
         while not done:
             obs, reward, terminated, truncated, info = env.step(policy(obs))
